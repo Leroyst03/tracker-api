@@ -67,7 +67,8 @@ public class ProductController {
     @DeleteMapping
     public ResponseEntity<?> deleteProduct(@RequestBody List<Long> purchasesId) {
         try {
-            purchaseService.deletePurchase(purchasesId);
+            Long userId = AuthUtils.getCurrentUserId();
+            purchaseService.deletePurchase(purchasesId, userId);
             return ResponseEntity.status(HttpStatus.OK).body("Ventas eliminadas");
         }
         catch(HttpException err) {
@@ -79,7 +80,8 @@ public class ProductController {
     @PutMapping
     public ResponseEntity<?> updateProduct(@RequestParam Long purchaseId, @RequestBody PurchaseRequest purchaseUpdate) {
         try {
-            purchaseService.updatePurchase(purchaseId, purchaseUpdate);
+            Long userId = AuthUtils.getCurrentUserId();
+            purchaseService.updatePurchase(purchaseId, purchaseUpdate, userId);
             return ResponseEntity.status(HttpStatus.OK).body("Ventas actualizadas");
         } 
         catch(HttpException err) {
